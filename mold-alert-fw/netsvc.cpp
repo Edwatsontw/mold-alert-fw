@@ -4,6 +4,7 @@
 #include <WebServer.h>
 #include <DNSServer.h>
 #include <ESPmDNS.h>
+#include <esp_mac.h>
 #include <time.h>
 
 extern const char* const COUNTIES[];
@@ -18,8 +19,11 @@ static bool pendingRestart = false;
 static uint32_t restartAt = 0;
 
 String apSSID() {
-  uint8_t mac[6];
-  WiFi.macAddress(mac);
+  // 直接讀晶片出廠的 WiFi STA MAC。不能用 WiFi.macAddress()：
+  // 熱點模式（WIFI_AP）下 STA 介面沒啟動，3.x 版核心會讀到全 0，
+  // OLED 會顯示 MoldAlert-0000，和實際廣播的熱點名稱對不起來。
+  uint8_t mac[6] = {0};
+  esp_read_mac(mac, ESP_MAC_WIFI_STA);
   char buf[24];
   snprintf(buf, sizeof(buf), "%s%02X%02X", AP_SSID_PREFIX, mac[4], mac[5]);
   return buf;

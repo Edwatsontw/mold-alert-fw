@@ -4,6 +4,7 @@ ESP32 防霉提醒器第一版韌體，給 Circus Pi EZ Start Kit+（ESP-32S 模
 
 - 韌體功能、腳位、第一次設定、操作方式：看 [`mold-alert-fw/README.md`](mold-alert-fw/README.md)
 - 預先編譯好的韌體與版本資訊：看 [`firmware/BUILD_INFO.md`](firmware/BUILD_INFO.md)
+- 沒有板子時用 Wokwi 線上模擬：看 [`wokwi/README.md`](wokwi/README.md)
 
 > 腳位全部照 `mold-alert-fw/config.h`，沒有修改。原作者註明 GPIO 編號是從規劃書抄的、沒有對照板子背面，燒錄後請看開機訊息確認。
 
@@ -16,7 +17,7 @@ ESP32 防霉提醒器第一版韌體，給 Circus Pi EZ Start Kit+（ESP-32S 模
 1. **能傳資料的 USB 線**。只能充電的線會讓板子電源燈亮，但電腦完全看不到板子。
    驗證方法：用這條線接手機，電腦有跳出手機檔案或「允許存取」才是資料線。
 2. 插在**主機上的 USB 孔**（不要經過集線器、螢幕或鍵盤）。
-3. 打開「裝置管理員」→「連接埠 (COM 和 LPT)」，確認出現 **`USB-SERIAL CH340 (COMx)`**。
+3. 打開「裝置管理員」→「連接埠 (COM 和 LPT)」，確認出現 **`USB-SERIAL CH340 (COMx)`** 或 **`Silicon Labs CP210x USB to UART Bridge (COMx)`**（依板子的 USB 晶片而定）。
    - 出現在「其他裝置」且有黃色驚嘆號：教室電腦缺 CH340 驅動，需要請老師或管理員安裝（WCH 官方的 CH341SER）。
 
 ### 方法一：網頁燒錄（最快，不用安裝任何東西）
@@ -25,7 +26,7 @@ ESP32 防霉提醒器第一版韌體，給 Circus Pi EZ Start Kit+（ESP-32S 模
 
 1. 在 GitHub 下載 [`firmware/mold-alert-fw.merged.bin`](firmware/mold-alert-fw.merged.bin)（點檔案 → 右上角下載按鈕）。
 2. 開啟 <https://espressif.github.io/esptool-js/>
-3. Baudrate 選 **921600**，按 **Connect**，選 `USB-SERIAL CH340 (COMx)`。
+3. Baudrate 選 **921600**，按 **Connect**，選 `USB-SERIAL CH340 (COMx)` 或 `CP210x (COMx)`。
    - 連不上就按住板子上的 **IO0（BOOT）** 鍵再按 Connect。
 4. Flash Address 填 **`0x0`**，選剛下載的 `mold-alert-fw.merged.bin`，按 **Program**。
 5. 燒完按 **Disconnect**，切到 **Console**，Baudrate 選 **115200**，按 Start 後按板子的 **EN（RST）** 鍵，就會看到開機訊息。
@@ -83,6 +84,7 @@ monitor.bat
 ```
 mold-alert-fw/     韌體原始碼（Arduino 專案，config.h 為腳位設定）
 firmware/          預先編譯好的韌體與版本資訊
+wokwi/             Wokwi 線上模擬（沒有板子時也能看開機訊息與 OLED 畫面）
 tools/             install / build / flash / monitor 的 PowerShell 腳本
 *.bat              雙擊執行用
 ```
